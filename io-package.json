@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "sdui",
-    "version": "0.6.29",
+    "version": "0.6.30",
     "titleLang": {
       "en": "Sdui",
       "de": "Sdui",
@@ -88,6 +88,32 @@
     },
     "icon": "sdui.png",
     "news": {
+      "0.6.30": {
+        "en": "Fixed missing release notes for version 0.6.29.",
+        "de": "Fehlende Versionshinweise für Version 0.6.29 ergänzt.",
+        "es": "Corregidas las notas de versión faltantes de la versión 0.6.29.",
+        "fr": "Ajout des notes de version manquantes pour la version 0.6.29.",
+        "it": "Aggiunte le note di rilascio mancanti per la versione 0.6.29.",
+        "nl": "Ontbrekende releaseopmerkingen voor versie 0.6.29 toegevoegd.",
+        "pl": "Uzupełniono brakujące informacje o wydaniu wersji 0.6.29.",
+        "pt": "Adicionadas as notas de versão em falta para a versão 0.6.29.",
+        "ru": "Добавлены отсутствующие примечания к выпуску версии 0.6.29.",
+        "uk": "Додано відсутні примітки до випуску версії 0.6.29.",
+        "zh-cn": "补充了版本 0.6.29 缺失的发行说明。"
+      },
+      "0.6.29": {
+        "en": "Improved English object names, configuration compatibility and protection of custom settings.",
+        "de": "Englische Objektnamen, Konfigurationskompatibilität und Schutz benutzerdefinierter Einstellungen verbessert.",
+        "es": "Mejorados los nombres de objetos en inglés, la compatibilidad de configuración y la protección de ajustes personalizados.",
+        "fr": "Amélioration des noms des objets en anglais, de la compatibilité des paramètres et de la protection des réglages personnalisés.",
+        "it": "Migliorati i nomi degli oggetti in inglese, la compatibilità della configurazione e la protezione delle impostazioni personalizzate.",
+        "nl": "Engelse objectnamen, configuratiecompatibiliteit en bescherming van aangepaste instellingen verbeterd.",
+        "pl": "Ulepszono angielskie nazwy obiektów, zgodność konfiguracji i ochronę ustawień niestandardowych.",
+        "pt": "Melhorados os nomes dos objetos em inglês, a compatibilidade da configuração e a proteção das definições personalizadas.",
+        "ru": "Улучшены английские имена объектов, совместимость настроек и защита пользовательских параметров.",
+        "uk": "Покращено англійські назви об’єктів, сумісність налаштувань і захист користувацьких параметрів.",
+        "zh-cn": "改进了英文对象名称、配置兼容性及自定义设置保护。"
+      },
       "0.6.28": {
         "en": "Completed release note translations for all supported languages.",
         "de": "Versionshinweise für alle unterstützten Sprachen vervollständigt.",

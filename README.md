@@ -156,6 +156,11 @@ npm run test:package
 
 ## Changelog
 
+### 0.6.30
+
+- Added missing ioBroker release notes for version 0.6.29.
+- Updated multilingual release notes for all supported languages.
+
 ### 0.6.29
 
 - Updated configuration keys and state names to English.
