@@ -156,11 +156,19 @@ npm run test:package
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.6.29
 
-- Added the official ioBroker release script for automated future releases.
+- Updated configuration keys and state names to English.
+- Preserved compatibility with existing subject color settings.
+- Protected lesson states with custom configurations from automatic deletion.
+- Updated existing object names without changing custom settings.
+- Improved documentation, translations, and log messages.
+- Added regression tests for object name updates.
+- Improved automated validation and release preparation.
 
 ### 0.6.28
+
+- Added the official ioBroker release script for automated future releases.
 
 - Completed release note translations for all supported languages.
 
