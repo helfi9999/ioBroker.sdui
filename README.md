@@ -5,7 +5,6 @@ school news in ioBroker, including two VIS 2 widgets.
 
 **Official SDUI website:** https://sdui.de/
 
-**Version:** 0.6.28
 **License:** MIT
 
 > This is an independent community project.
@@ -144,15 +143,7 @@ public source repository.
 
 ## Development
 
-The adapter source code is located in the project root.
-The VIS 2 widget source code is in `src-widgets/`.
-
-Install dependencies and run package tests:
-
-```bash
-npm ci
-npm run test:package
-
+Developer instructions are available in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
 

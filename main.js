@@ -63,58 +63,6 @@ class Sdui extends utils.Adapter {
       return;
     }
 
-    if (
-      obj.command === 'inspectHistoricalHolidays' ||
-      (obj.command === 'send' &&
-       String(obj.message || '').trim() === 'inspectHistoricalHolidays')
-    ) {
-      try {
-        const userId = String(this.config.userId || '').trim();
-        const dates = ['2026-09-29', '2026-10-08'];
-
-        await this.ensureLogin();
-
-        for (const date of dates) {
-          const url = new URL(
-            `https://api.sdui.app/v1/timetables/users/${userId}/timetable`
-          );
-          url.searchParams.set('begins_at', date);
-          url.searchParams.set('ends_at', date);
-
-          const payload = await this.timetableRequest(url);
-          const lessons = payload?.data?.lessons;
-
-          if (!Array.isArray(lessons)) {
-            throw new Error('Ungültige Sdui-Antwort für ' + date);
-          }
-
-          const entries = lessons.filter(raw => {
-            const begin = Number(raw.begins_at);
-            return Number.isFinite(begin) &&
-              localDate(new Date(begin * 1000)) === date;
-          }).map(raw => ({
-            id: raw.id,
-            kind: raw.kind,
-            meta: raw.meta || {},
-            comment: raw.comment || '',
-            subject: raw.course?.subject?.name || '',
-            begins_at: raw.begins_at,
-            ends_at: raw.ends_at
-          }));
-
-          this.log.info(
-            `Sdui-Historien-Diagnose ${date}: ${JSON.stringify(entries)}`
-          );
-        }
-
-        if (obj.callback) this.sendTo(obj.from, obj.command, {success: true}, obj.callback);
-      } catch (error) {
-        this.log.warn(`Sdui history diagnostics failed: ${error.message}`);
-        if (obj.callback) this.sendTo(obj.from, obj.command, {success: false, error: error.message}, obj.callback);
-      }
-      return;
-    }
-
     if (obj.command !== 'searchSchools') return;
 
     try {
@@ -426,35 +374,7 @@ class Sdui extends utils.Adapter {
       throw new Error(`Sdui login HTTP ${response.status}`);
     }
     const loginPayload = await response.json();
-    const data = loginPayload?.data;
-    this.log.info('SDUI login structure: ' + JSON.stringify({
-      rootFields: loginPayload && typeof loginPayload === 'object'
-        ? Object.keys(loginPayload) : [],
-      dataFields: data && typeof data === 'object'
-        ? Object.keys(data) : []
-    }));
     const auth = parseLoginResponse(loginPayload);
-    const tokenParts = auth.accessToken.split('.');
-    const isJwt = tokenParts.length === 3 &&
-      tokenParts.every(part => /^[A-Za-z0-9_-]+$/.test(part));
-
-    this.log.info('SDUI access token format: ' + (isJwt ? 'JWT candidate' : 'not JWT'));
-
-    if (isJwt) {
-      try {
-        const jwtPayload = JSON.parse(
-          Buffer.from(tokenParts[1], 'base64url').toString('utf8')
-        );
-
-        const fields = Object.keys(jwtPayload);
-        this.log.info('SDUI JWT payload fields: ' + JSON.stringify(fields));
-        const subject = String(jwtPayload.sub ?? '');
-        this.log.info('SDUI JWT subject matches News user: ' +
-          (subject === '4345498'));
-      } catch {
-        this.log.info('SDUI JWT payload could not be decoded');
-      }
-    }
 
     this.accessToken = auth.accessToken;
     try {
