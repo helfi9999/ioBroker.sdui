@@ -147,6 +147,12 @@ Developer instructions are available in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## Changelog
 
+### 0.6.31
+
+- Removed temporary login and JWT diagnostics.
+- Removed internal historical holiday diagnostics.
+- Improved README formatting and development documentation.
+
 ### 0.6.30
 
 - Added missing ioBroker release notes for version 0.6.29.

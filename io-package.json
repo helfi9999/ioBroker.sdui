@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "sdui",
-    "version": "0.6.30",
+    "version": "0.6.31",
     "titleLang": {
       "en": "Sdui",
       "de": "Sdui",
@@ -88,6 +88,19 @@
     },
     "icon": "sdui.png",
     "news": {
+      "0.6.31": {
+        "en": "Removed temporary login and holiday diagnostics and improved documentation.",
+        "de": "Temporäre Login- und Ferien-Diagnosen entfernt und Dokumentation verbessert.",
+        "es": "Eliminados los diagnósticos temporales de inicio de sesión y vacaciones y mejorada la documentación.",
+        "fr": "Suppression des diagnostics temporaires de connexion et de vacances et amélioration de la documentation.",
+        "it": "Rimossa la diagnostica temporanea di accesso e delle vacanze e migliorata la documentazione.",
+        "nl": "Tijdelijke diagnostiek voor aanmelden en vakanties verwijderd en documentatie verbeterd.",
+        "pl": "Usunięto tymczasową diagnostykę logowania i wakacji oraz ulepszono dokumentację.",
+        "pt": "Removidos os diagnósticos temporários de início de sessão e férias e melhorada a documentação.",
+        "ru": "Удалена временная диагностика входа и каникул, улучшена документация.",
+        "uk": "Видалено тимчасову діагностику входу та канікул, покращено документацію.",
+        "zh-cn": "移除了临时登录和假期诊断功能，并改进了文档。"
+      },
       "0.6.30": {
         "en": "Fixed missing release notes for version 0.6.29.",
         "de": "Fehlende Versionshinweise für Version 0.6.29 ergänzt.",
