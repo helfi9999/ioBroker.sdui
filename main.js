@@ -43,7 +43,14 @@ class Sdui extends utils.Adapter {
       let accepted = false;
 
       try {
-        if (!this.stopping) {
+        const expectedSender = this.config.pdfWebInstance;
+
+        if (
+          !this.stopping &&
+          typeof expectedSender === 'string' &&
+          /^web\.[0-9]+$/.test(expectedSender) &&
+          obj.from === expectedSender
+        ) {
           const instanceDataDir = utils.getAbsoluteInstanceDataDir(this);
           const root = await preparePrivatePdfRoot(instanceDataDir);
           const key = await readIpcKey(root);
