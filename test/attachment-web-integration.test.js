@@ -44,6 +44,7 @@ async function invoke(instanceDir, reply) {
   };
 
   const adapter = {
+    namespace: 'web.1',
     async sendToAsync(target, command, message) {
       assert.equal(target, 'sdui.0');
       assert.equal(command, 'requestPrivatePdf');
@@ -57,6 +58,7 @@ async function invoke(instanceDir, reply) {
     {auth: true, secure: true},
     adapter,
     {
+      _id: 'system.adapter.sdui.0',
       webInstance: 'web.1',
       pdfWebInstance: 'web.1',
       pdfAllowedUsers: ['system.user.admin'],

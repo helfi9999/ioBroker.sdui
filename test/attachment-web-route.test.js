@@ -253,3 +253,75 @@ test('rejects unsafe or inconsistent PDF web-instance assignments', async () => 
     assert.equal(statusCode, 503);
   }
 });
+
+test('rejects mismatched real web and SDUI instance identities', async () => {
+  const cases = [
+    {
+      namespace: 'web.2',
+      instanceId: 'system.adapter.sdui.0'
+    },
+    {
+      namespace: 'web.1',
+      instanceId: 'system.adapter.sdui.1'
+    },
+    {
+      namespace: undefined,
+      instanceId: 'system.adapter.sdui.0'
+    },
+    {
+      namespace: 'web.1',
+      instanceId: undefined
+    }
+  ];
+
+  for (const item of cases) {
+    const app = createApp();
+    let statusCode;
+
+    new SduiPdfWebExtension(
+      null,
+      {auth: true, secure: true},
+      {
+        namespace: item.namespace,
+        async sendToAsync() {
+          assert.fail('Mismatched identity reached IPC');
+        }
+      },
+      {
+        _id: item.instanceId,
+        native: {
+          webInstance: 'web.1',
+          pdfWebInstance: 'web.1',
+          pdfAllowedUsers: ['system.user.admin'],
+          pdfIpcEnabled: true,
+          pdfTargetInstance: 'sdui.0'
+        }
+      },
+      app
+    );
+
+    assert.equal(app.routes.length, 1);
+
+    await app.routes[0].handler(
+      {
+        user: 'admin',
+        isAuthenticated: () => true,
+        params: {newsId: '123', attachmentId: '456'}
+      },
+      {
+        set() {
+          return this;
+        },
+        status(code) {
+          statusCode = code;
+          return this;
+        },
+        send() {
+          return this;
+        }
+      }
+    );
+
+    assert.equal(statusCode, 503);
+  }
+});
