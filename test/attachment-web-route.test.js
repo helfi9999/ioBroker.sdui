@@ -87,14 +87,14 @@ test('denies PDF access without explicit user permission', () => {
   assert.equal(responseBody, 'Forbidden');
 });
 
-function invokePdfRoute(params) {
+function invokePdfRoute(params, user = 'admin', allowedUsers = ['system.user.admin']) {
   const app = createApp();
 
   new SduiPdfWebExtension(
     null,
     {auth: true, secure: true},
     null,
-    {pdfAllowedUsers: ['system.user.testuser']},
+    {pdfAllowedUsers: allowedUsers},
     app
   );
 
@@ -116,7 +116,7 @@ function invokePdfRoute(params) {
 
   app.routes[0].handler(
     {
-      user: 'testuser',
+      user,
       isAuthenticated: () => true,
       params
     },
@@ -144,4 +144,15 @@ test('keeps PDF downloads disabled for permitted users', () => {
 
   assert.equal(result.statusCode, 503);
   assert.equal(result.responseBody, 'PDF download not enabled');
+});
+
+test('denies non-admin users even when explicitly allowed', () => {
+  const result = invokePdfRoute(
+    {newsId: '123', attachmentId: '456'},
+    'testuser',
+    ['system.user.admin', 'system.user.testuser']
+  );
+
+  assert.equal(result.statusCode, 403);
+  assert.equal(result.responseBody, 'Forbidden');
 });
