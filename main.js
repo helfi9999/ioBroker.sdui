@@ -10,6 +10,8 @@ const { normalizeNews, parseSeenIds } = require('./lib/news');
 const {updateObjectName} = require('./lib/object-names');
 const {preparePrivatePdfRoot} = require('./lib/attachment-retention');
 const {storePrivatePdf} = require('./lib/attachment-storage');
+const {readIpcKey} = require('./lib/attachment-ipc-key');
+const {verifySignedPdfRequest} = require('./lib/attachment-ipc-auth');
 
 const {cleanupExpiredPdfs} = require('./lib/attachment-housekeeping');
 
@@ -35,6 +37,46 @@ class Sdui extends utils.Adapter {
 
   async onMessage(obj) {
     if (!obj) return;
+
+    if (obj.command === 'requestPrivatePdf') {
+      let accepted = false;
+
+      try {
+        if (!this.stopping) {
+          const instanceDataDir = utils.getAbsoluteInstanceDataDir(this);
+          const root = await preparePrivatePdfRoot(instanceDataDir);
+          const key = await readIpcKey(root);
+
+          if (!this.pdfUsedNonces) {
+            this.pdfUsedNonces = new Set();
+          }
+
+          // Fail closed rather than retain unlimited replay identifiers.
+          if (this.pdfUsedNonces.size < 4096) {
+            accepted = verifySignedPdfRequest(
+              obj.message,
+              key,
+              this.pdfUsedNonces
+            );
+          }
+        }
+      } catch {
+        // Never log keys, request payloads or private paths.
+      }
+
+      if (obj.callback) {
+        this.sendTo(
+          obj.from,
+          obj.command,
+          {
+            authorized: accepted,
+            available: false
+          },
+          obj.callback
+        );
+      }
+      return;
+    }
 
     if (obj.command === 'listTimetableUsers') {
       try {
