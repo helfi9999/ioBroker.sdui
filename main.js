@@ -49,7 +49,9 @@ class Sdui extends utils.Adapter {
           !this.stopping &&
           typeof expectedSender === 'string' &&
           /^web\.[0-9]+$/.test(expectedSender) &&
-          obj.from === expectedSender
+          obj.from === expectedSender &&
+          Array.isArray(this.config.pdfAllowedUsers) &&
+          this.config.pdfAllowedUsers.includes(obj.message?.userId)
         ) {
           const instanceDataDir = utils.getAbsoluteInstanceDataDir(this);
           const root = await preparePrivatePdfRoot(instanceDataDir);
