@@ -282,3 +282,39 @@ test('rejects symbolic links inside PDF directories', async () => {
     await fs.rm(parent, {recursive: true, force: true});
   }
 });
+
+test('creates a missing private instance directory', async () => {
+  const parent = await temporaryParent();
+
+  try {
+    const instanceDir = path.join(parent, 'sdui.0');
+    const root = await preparePrivatePdfRoot(instanceDir);
+
+    const instanceStat = await fs.lstat(instanceDir);
+    const rootStat = await fs.lstat(root);
+
+    assert.equal(instanceStat.mode & 0o777, 0o700);
+    assert.equal(rootStat.mode & 0o777, 0o700);
+    assert.equal(root, path.join(instanceDir, 'private-pdfs'));
+  } finally {
+    await fs.rm(parent, {recursive: true, force: true});
+  }
+});
+
+test('rejects an instance directory with unsafe permissions', async () => {
+  const parent = await temporaryParent();
+
+  try {
+    const instanceDir = path.join(parent, 'sdui.0');
+
+    await fs.mkdir(instanceDir, {mode: 0o755});
+    await fs.chmod(instanceDir, 0o755);
+
+    await assert.rejects(
+      preparePrivatePdfRoot(instanceDir),
+      /Unsafe private instance directory/
+    );
+  } finally {
+    await fs.rm(parent, {recursive: true, force: true});
+  }
+});
