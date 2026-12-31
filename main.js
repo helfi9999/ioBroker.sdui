@@ -8,6 +8,8 @@ const { weekSchedule, renderWeekGrid, renderWeekNavigator } = require('./lib/wee
 const { normalizeHolidays, renderHolidayHtml, daysBetween } = require('./lib/holidays');
 const { normalizeNews, parseSeenIds } = require('./lib/news');
 const {updateObjectName} = require('./lib/object-names');
+const {preparePrivatePdfRoot} = require('./lib/attachment-retention');
+const {storePrivatePdf} = require('./lib/attachment-storage');
 
 class Sdui extends utils.Adapter {
   constructor(options = {}) {
@@ -156,6 +158,28 @@ class Sdui extends utils.Adapter {
         }
       }
     }
+  }
+
+
+  async fetchAndStoreNewsPdf(newsId, attachmentId) {
+    if (this.stopping) {
+      throw new Error('Adapter is stopping');
+    }
+
+    const pdf = await this.fetchNewsPdf(newsId, attachmentId);
+
+    if (this.stopping) {
+      throw new Error('Adapter is stopping');
+    }
+
+    const instanceDataDir = utils.getAbsoluteInstanceDataDir(this);
+    const root = await preparePrivatePdfRoot(instanceDataDir);
+
+    if (this.stopping) {
+      throw new Error('Adapter is stopping');
+    }
+
+    return storePrivatePdf(pdf, root);
   }
 
   async onReady() {
