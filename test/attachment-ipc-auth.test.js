@@ -17,7 +17,7 @@ const fields = {
 };
 
 test('accepts a valid signed PDF request once', () => {
-  const used = new Set();
+  const used = new Map();
   const request = createSignedPdfRequest(fields, key, 100000);
 
   assert.equal(verifySignedPdfRequest(request, key, used, 100001), true);
@@ -31,7 +31,7 @@ test('rejects modified PDF attachment IDs', () => {
     verifySignedPdfRequest(
       {...request, attachmentId: '999'},
       key,
-      new Set(),
+      new Map(),
       100001
     ),
     false
@@ -42,7 +42,7 @@ test('rejects expired requests', () => {
   const request = createSignedPdfRequest(fields, key, 100000);
 
   assert.equal(
-    verifySignedPdfRequest(request, key, new Set(), 131000),
+    verifySignedPdfRequest(request, key, new Map(), 131000),
     false
   );
 });
@@ -54,7 +54,7 @@ test('rejects requests signed with another key', () => {
     verifySignedPdfRequest(
       request,
       crypto.randomBytes(32),
-      new Set(),
+      new Map(),
       100001
     ),
     false

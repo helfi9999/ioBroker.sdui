@@ -12,6 +12,7 @@ const {preparePrivatePdfRoot} = require('./lib/attachment-retention');
 const {storePrivatePdf} = require('./lib/attachment-storage');
 const {readIpcKey} = require('./lib/attachment-ipc-key');
 const {verifySignedPdfRequest} = require('./lib/attachment-ipc-auth');
+const {pruneUsedNonces} = require('./lib/attachment-ipc-replay');
 
 const {cleanupExpiredPdfs} = require('./lib/attachment-housekeeping');
 
@@ -48,11 +49,11 @@ class Sdui extends utils.Adapter {
           const key = await readIpcKey(root);
 
           if (!this.pdfUsedNonces) {
-            this.pdfUsedNonces = new Set();
+            this.pdfUsedNonces = new Map();
           }
 
           // Fail closed rather than retain unlimited replay identifiers.
-          if (this.pdfUsedNonces.size < 4096) {
+          if (pruneUsedNonces(this.pdfUsedNonces)) {
             accepted = verifySignedPdfRequest(
               obj.message,
               key,
