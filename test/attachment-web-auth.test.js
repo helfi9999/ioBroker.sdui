@@ -62,3 +62,25 @@ test('rejects missing or unexpected user identity', () => {
     false
   );
 });
+
+test('accepts short ioBroker usernames from web 9.7.2', () => {
+  assert.equal(
+    mayDownloadPrivatePdf(
+      {user: 'testuser', isAuthenticated: () => true},
+      secureWeb,
+      ['system.user.testuser']
+    ),
+    true
+  );
+});
+
+test('rejects short usernames without explicit permission', () => {
+  assert.equal(
+    mayDownloadPrivatePdf(
+      {user: 'admin', isAuthenticated: () => true},
+      secureWeb,
+      []
+    ),
+    false
+  );
+});
