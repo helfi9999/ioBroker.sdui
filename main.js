@@ -10,7 +10,7 @@ const { normalizeNews, parseSeenIds } = require('./lib/news');
 const {updateObjectName} = require('./lib/object-names');
 const {preparePrivatePdfRoot} = require('./lib/attachment-retention');
 const {storePrivatePdf} = require('./lib/attachment-storage');
-const {readIpcKey} = require('./lib/attachment-ipc-key');
+const {readIpcKey, createIpcKey} = require('./lib/attachment-ipc-key');
 const {verifySignedPdfRequest} = require('./lib/attachment-ipc-auth');
 const {pruneUsedNonces} = require('./lib/attachment-ipc-replay');
 
@@ -249,6 +249,16 @@ class Sdui extends utils.Adapter {
   }
 
   async onReady() {
+    // Initialize private IPC credentials without exposing their contents.
+    // PDF requests remain unavailable if initialization fails.
+    try {
+      const instanceDataDir = utils.getAbsoluteInstanceDataDir(this);
+      const root = await preparePrivatePdfRoot(instanceDataDir);
+      await createIpcKey(root);
+    } catch {
+      this.log.warn('Private PDF IPC initialization unavailable');
+    }
+
     await this.createStates();
     await this.subscribeStatesAsync("control.refresh");
     await this.subscribeStatesAsync('news.markRead');
