@@ -156,3 +156,44 @@ test('denies non-admin users even when explicitly allowed', () => {
   assert.equal(result.statusCode, 403);
   assert.equal(result.responseBody, 'Forbidden');
 });
+
+test('uses PDF permissions from the ioBroker native configuration', async () => {
+  const app = createApp();
+
+  new SduiPdfWebExtension(
+    null,
+    {auth: true, secure: true},
+    null,
+    {
+      native: {
+        pdfAllowedUsers: ['system.user.admin'],
+        pdfIpcEnabled: false
+      }
+    },
+    app
+  );
+
+  let statusCode;
+
+  await app.routes[0].handler(
+    {
+      user: 'admin',
+      isAuthenticated: () => true,
+      params: {newsId: '123', attachmentId: '456'}
+    },
+    {
+      set() {
+ return this;
+},
+      status(code) {
+        statusCode = code;
+        return this;
+      },
+      send() {
+ return this;
+}
+    }
+  );
+
+  assert.equal(statusCode, 503);
+});

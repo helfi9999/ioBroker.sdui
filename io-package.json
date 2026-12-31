@@ -37,6 +37,7 @@
     "connectionType": "cloud",
     "dataSource": "poll",
     "enabled": true,
+    "webExtension": "lib/web.js",
     "messagebox": true,
     "adminUI": {
       "config": "json"
@@ -195,6 +196,12 @@
     ]
   },
   "native": {
+    "webInstance": "",
+    "pdfWebInstance": "",
+    "pdfAllowedUsers": [],
+    "pdfDownloadEnabled": false,
+    "pdfIpcEnabled": false,
+    "pdfTargetInstance": "",
     "identifier": "",
     "password": "",
     "slink": "",
