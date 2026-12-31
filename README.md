@@ -223,3 +223,68 @@ Developer instructions are available in [DEVELOPMENT.md](DEVELOPMENT.md).
 Copyright (c) 2026 helfi9999 helfi9999@gmail.com
 
 MIT License. See [LICENSE](LICENSE).
+
+## Private PDF attachments (experimental)
+
+The SDUI adapter includes an experimental, opt-in mechanism for downloading
+PDF attachments from news items. This feature is disabled by default.
+
+### Security requirements
+
+- Use a **separate ioBroker web instance** with HTTPS (`secure: true`)
+  and authentication (`auth: true`).
+- **Never use the existing unauthenticated `web.0` instance.**
+- The PDF web instance must be explicitly assigned; `*` is not supported.
+- Currently, downloads are restricted to the explicitly allowlisted
+  `system.user.admin` account.
+- Do not expose PDF download endpoints through an unauthenticated reverse
+  proxy or bypass the web adapter's authentication.
+- Do not enable this feature until the end-to-end IPC and HTTPS setup
+  has been verified on the target installation.
+
+### SDUI instance settings
+
+For an example installation with `sdui.0` and a dedicated `web.1`:
+
+| Setting | Example | Purpose |
+| --- | --- | --- |
+| `webInstance` | `web.1` | Web instance hosting the extension |
+| `pdfWebInstance` | `web.1` | Only permitted IPC sender |
+| `pdfTargetInstance` | `sdui.0` | SDUI instance handling requests |
+| `pdfAllowedUsers` | `["system.user.admin"]` | Explicit user allowlist |
+| `pdfIpcEnabled` | `false` initially | Enables web-to-SDUI IPC |
+| `pdfDownloadEnabled` | `false` initially | Enables SDUI PDF requests |
+
+The running web adapter's actual instance identity must match
+`webInstance` and `pdfWebInstance`. The SDUI instance identity must
+match `pdfTargetInstance`. Mismatches fail closed.
+
+### Download behavior
+
+After authorization, the web extension requests the PDF through signed,
+short-lived IPC. The SDUI adapter obtains the file using its authenticated
+SDUI session and stores it in a private instance data directory.
+
+The web extension checks the private file and sends it as a PDF attachment.
+Successfully delivered temporary files are removed. A periodic housekeeping
+task removes expired temporary PDF directories after approximately
+15 minutes.
+
+The download route is:
+
+`/sdui/pdf/:newsId/:attachmentId`
+
+Both identifiers must be valid numeric IDs. Signed download URLs and
+account credentials must never be copied into logs, issues or screenshots.
+
+### Current limitations
+
+This feature is experimental. Automated tests cover the access checks,
+IPC request signing, private file handling, and mocked HTTP delivery.
+They do **not** replace a real end-to-end test between a dedicated
+authenticated HTTPS web instance and the SDUI adapter.
+
+The implementation currently supports only the allowlisted ioBroker
+administrator. It does not provide per-user SDUI document permissions.
+Keep both PDF enable switches disabled until deployment and access
+controls have been validated.
