@@ -11,6 +11,8 @@ const {updateObjectName} = require('./lib/object-names');
 const {preparePrivatePdfRoot} = require('./lib/attachment-retention');
 const {storePrivatePdf} = require('./lib/attachment-storage');
 
+const {cleanupExpiredPdfs} = require('./lib/attachment-housekeeping');
+
 class Sdui extends utils.Adapter {
   constructor(options = {}) {
     super({...options, name: 'sdui'});
@@ -180,6 +182,27 @@ class Sdui extends utils.Adapter {
     }
 
     return storePrivatePdf(pdf, root);
+  }
+
+  async runPdfHousekeeping() {
+    if (this.stopping || this.pdfCleanupRunning) {
+      return;
+    }
+
+    this.pdfCleanupRunning = true;
+
+    try {
+      const instanceDataDir = utils.getAbsoluteInstanceDataDir(this);
+      const result = await cleanupExpiredPdfs(instanceDataDir);
+
+      if (result.failed > 0) {
+        this.log.warn('Private PDF cleanup skipped unsafe entries');
+      }
+    } catch {
+      this.log.warn('Private PDF housekeeping failed');
+    } finally {
+      this.pdfCleanupRunning = false;
+    }
   }
 
   async onReady() {
