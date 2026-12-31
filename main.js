@@ -287,6 +287,15 @@ class Sdui extends utils.Adapter {
       this.log.warn('Private PDF IPC initialization unavailable');
     }
 
+    // Remove expired private PDFs after restarts and periodically.
+    await this.runPdfHousekeeping();
+    this.pdfHousekeepingTimer = this.setInterval(
+      () => {
+        void this.runPdfHousekeeping();
+      },
+      60 * 1000
+    );
+
     await this.createStates();
     await this.subscribeStatesAsync("control.refresh");
     await this.subscribeStatesAsync('news.markRead');
@@ -829,6 +838,10 @@ class Sdui extends utils.Adapter {
     this.stopping = true;
     try {
       if (this.pollTimer) this.clearTimeout(this.pollTimer);
+      if (this.pdfHousekeepingTimer) {
+        this.clearInterval(this.pdfHousekeepingTimer);
+        this.pdfHousekeepingTimer = null;
+      }
       this.accessToken = '';
       this.expiresAt = 0;
     } finally { callback(); }
