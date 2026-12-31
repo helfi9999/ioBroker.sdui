@@ -52,7 +52,7 @@ class Sdui extends utils.Adapter {
           !this.stopping &&
           this.config.pdfDownloadEnabled === true &&
           typeof expectedSender === 'string' &&
-          /^web\.[0-9]+$/.test(expectedSender) &&
+          /^web\.[1-9][0-9]*$/.test(expectedSender) &&
           obj.from === `system.adapter.${expectedSender}` &&
           Array.isArray(this.config.pdfAllowedUsers) &&
           obj.message?.userId === 'system.user.admin' &&

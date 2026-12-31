@@ -105,6 +105,51 @@
       "md": 6,
       "lg": 6,
       "xl": 4
+    },
+    "pdfInfo": {
+      "type": "staticText",
+      "text": "Private PDF downloads: use only a separate HTTPS web instance with authentication. Never use the existing unauthenticated web.0.",
+      "newLine": true,
+      "sm": 12
+    },
+    "webInstance": {
+      "type": "text",
+      "label": "PDF web extension instance (e.g. web.1; never * or web.0)",
+      "newLine": true,
+      "sm": 12,
+      "md": 6
+    },
+    "pdfWebInstance": {
+      "type": "text",
+      "label": "Authorized IPC sender (same web instance)",
+      "newLine": true,
+      "sm": 12,
+      "md": 6
+    },
+    "pdfTargetInstance": {
+      "type": "text",
+      "label": "SDUI target instance (e.g. sdui.0)",
+      "newLine": true,
+      "sm": 12,
+      "md": 6
+    },
+    "pdfAllowedUsers": {
+      "type": "chips",
+      "label": "Allowed ioBroker users (currently only system.user.admin)",
+      "newLine": true,
+      "sm": 12
+    },
+    "pdfIpcEnabled": {
+      "type": "checkbox",
+      "label": "Enable private PDF IPC (leave disabled until security review)",
+      "newLine": true,
+      "sm": 12
+    },
+    "pdfDownloadEnabled": {
+      "type": "checkbox",
+      "label": "Enable private PDF downloads (leave disabled until security review)",
+      "newLine": true,
+      "sm": 12
     }
   }
 }

@@ -57,6 +57,8 @@ async function invoke(instanceDir, reply) {
     {auth: true, secure: true},
     adapter,
     {
+      webInstance: 'web.1',
+      pdfWebInstance: 'web.1',
       pdfAllowedUsers: ['system.user.admin'],
       pdfIpcEnabled: true,
       pdfTargetInstance: 'sdui.0'

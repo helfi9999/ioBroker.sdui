@@ -197,3 +197,59 @@ test('uses PDF permissions from the ioBroker native configuration', async () => 
 
   assert.equal(statusCode, 503);
 });
+
+test('rejects unsafe or inconsistent PDF web-instance assignments', async () => {
+  const cases = [
+    {webInstance: '*', pdfWebInstance: 'web.1'},
+    {webInstance: 'web.0', pdfWebInstance: 'web.0'},
+    {webInstance: 'web.1', pdfWebInstance: 'web.2'}
+  ];
+
+  for (const settings of cases) {
+    const app = createApp();
+    let statusCode;
+
+    new SduiPdfWebExtension(
+      null,
+      {auth: true, secure: true},
+      {
+        async sendToAsync() {
+          assert.fail('Unsafe assignment reached IPC');
+        }
+      },
+      {
+        native: {
+          ...settings,
+          pdfAllowedUsers: ['system.user.admin'],
+          pdfIpcEnabled: true,
+          pdfTargetInstance: 'sdui.0'
+        }
+      },
+      app
+    );
+
+    assert.equal(app.routes.length, 1);
+
+    await app.routes[0].handler(
+      {
+        user: 'admin',
+        isAuthenticated: () => true,
+        params: {newsId: '123', attachmentId: '456'}
+      },
+      {
+        set() {
+          return this;
+        },
+        status(code) {
+          statusCode = code;
+          return this;
+        },
+        send() {
+          return this;
+        }
+      }
+    );
+
+    assert.equal(statusCode, 503);
+  }
+});
