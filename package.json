@@ -31,7 +31,8 @@
     "test:package": "mocha test/package.test.js --exit",
     "test:integration": "mocha test/integration.test.js --exit",
     "lint": "eslint main.js lib test",
-    "release": "release-script"
+    "release": "release-script",
+    "test:attachments": "node --test test/attachment-*.test.js"
   },
   "devDependencies": {
     "@alcalzone/release-script": "^5.2.1",
