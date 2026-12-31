@@ -101,6 +101,36 @@ class Sdui extends utils.Adapter {
     }
   }
 
+  async fetchNewsPdf(newsId, attachmentId) {
+    const validId = value => /^[0-9]+$/.test(String(value ?? ''));
+
+    if (this.stopping || !validId(newsId) || !validId(attachmentId)) {
+      throw new Error('Invalid PDF download request');
+    }
+
+    await this.ensureLogin();
+
+    const userId = String(this.newsUserId || '').trim();
+    if (!validId(userId)) {
+      throw new Error('SDUI news user ID unavailable');
+    }
+
+    // Only the verified first news page is supported.
+    const url = new URL(`https://api.sdui.app/v1/users/${userId}/feed/news`);
+    url.searchParams.set('page', '1');
+    url.searchParams.set('search', '');
+
+    const payload = await this.timetableRequest(url.toString());
+
+    if (this.stopping) {
+      throw new Error('Adapter stopping');
+    }
+
+    // Do not store or log signed URLs or PDF contents.
+    const {downloadNewsPdf} = require('./lib/attachment-service');
+    return downloadNewsPdf(payload, newsId, attachmentId);
+  }
+
   async onStateChange(id, state) {
     if (!state || state.ack || this.stopping) return;
     if (id === `${this.namespace}.news.markRead`) {
