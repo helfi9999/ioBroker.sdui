@@ -41,12 +41,16 @@ class Sdui extends utils.Adapter {
 
     if (obj.command === 'requestPrivatePdf') {
       let accepted = false;
+      let available = false;
+      let directoryId;
+      let fileId;
 
       try {
         const expectedSender = this.config.pdfWebInstance;
 
         if (
           !this.stopping &&
+          this.config.pdfDownloadEnabled === true &&
           typeof expectedSender === 'string' &&
           /^web\.[0-9]+$/.test(expectedSender) &&
           obj.from === `system.adapter.${expectedSender}` &&
@@ -70,6 +74,19 @@ class Sdui extends utils.Adapter {
               this.pdfUsedNonces
             );
           }
+
+          if (accepted) {
+            const saved = await this.fetchAndStoreNewsPdf(
+              obj.message.newsId,
+              obj.message.attachmentId
+            );
+
+            const path = require('node:path');
+
+            directoryId = path.basename(saved.directory);
+            fileId = path.basename(saved.filePath);
+            available = true;
+          }
         }
       } catch {
         // Never log keys, request payloads or private paths.
@@ -81,7 +98,8 @@ class Sdui extends utils.Adapter {
           obj.command,
           {
             authorized: accepted,
-            available: false
+            available,
+            ...(available ? {directoryId, fileId} : {})
           },
           obj.callback
         );
