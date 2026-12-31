@@ -86,3 +86,62 @@ test('denies PDF access without explicit user permission', () => {
   assert.equal(statusCode, 403);
   assert.equal(responseBody, 'Forbidden');
 });
+
+function invokePdfRoute(params) {
+  const app = createApp();
+
+  new SduiPdfWebExtension(
+    null,
+    {auth: true, secure: true},
+    null,
+    {pdfAllowedUsers: ['system.user.testuser']},
+    app
+  );
+
+  let statusCode;
+  let responseBody;
+
+  const response = {
+    set() {
+      return this;
+    },
+    status(code) {
+      statusCode = code;
+      return this;
+    },
+    send(body) {
+      responseBody = body;
+    }
+  };
+
+  app.routes[0].handler(
+    {
+      user: 'testuser',
+      isAuthenticated: () => true,
+      params
+    },
+    response
+  );
+
+  return {statusCode, responseBody};
+}
+
+test('rejects invalid attachment IDs for permitted users', () => {
+  const result = invokePdfRoute({
+    newsId: '../private',
+    attachmentId: '123'
+  });
+
+  assert.equal(result.statusCode, 400);
+  assert.equal(result.responseBody, 'Invalid attachment request');
+});
+
+test('keeps PDF downloads disabled for permitted users', () => {
+  const result = invokePdfRoute({
+    newsId: '123',
+    attachmentId: '456'
+  });
+
+  assert.equal(result.statusCode, 503);
+  assert.equal(result.responseBody, 'PDF download not enabled');
+});
