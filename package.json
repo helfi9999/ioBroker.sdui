@@ -1,6 +1,6 @@
 {
   "name": "iobroker.sdui",
-  "version": "0.6.31",
+  "version": "0.6.32",
   "description": "SDUI timetables and school news for ioBroker with VIS 2 widgets",
   "main": "main.js",
   "license": "MIT",

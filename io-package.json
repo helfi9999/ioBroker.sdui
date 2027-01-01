@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "sdui",
-    "version": "0.6.31",
+    "version": "0.6.32",
     "titleLang": {
       "en": "Sdui",
       "de": "Sdui",
@@ -88,6 +88,19 @@
     },
     "icon": "sdui.png",
     "news": {
+        "0.6.32": {
+                "en": "Added optional private PDF downloads for SDUI news with MCP access, administrator permissions and automatic cleanup after 15 minutes.",
+                "de": "Optionalen privaten PDF-Download für SDUI-Nachrichten mit MCP-Zugriff, Administratorrechten und automatischer Löschung nach 15 Minuten ergänzt.",
+                "es": "Añadidas descargas privadas opcionales de PDF para noticias, con acceso MCP y eliminación automática.",
+                "fr": "Ajout du téléchargement privé facultatif des PDF des actualités, avec accès MCP et suppression automatique.",
+                "it": "Aggiunto il download privato opzionale dei PDF delle notizie, con accesso MCP e pulizia automatica.",
+                "nl": "Optionele privé-PDF-downloads voor nieuws toegevoegd, met MCP-toegang en automatische opschoning.",
+                "pl": "Dodano opcjonalne prywatne pobieranie PDF z wiadomości, dostęp MCP i automatyczne usuwanie.",
+                "pt": "Adicionado download privado opcional de PDFs de notícias, com acesso MCP e limpeza automática.",
+                "ru": "Добавлена необязательная приватная загрузка PDF из новостей с доступом MCP и автоматической очисткой.",
+                "uk": "Додано необов’язкове приватне завантаження PDF із новин із доступом MCP та автоматичним очищенням.",
+                "zh-cn": "新增可选的新闻 PDF 私有下载功能，支持 MCP 访问和自动清理。"
+        },
       "0.6.31": {
         "en": "Removed temporary login and holiday diagnostics and improved documentation.",
         "de": "Temporäre Login- und Ferien-Diagnosen entfernt und Dokumentation verbessert.",
