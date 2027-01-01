@@ -7,5 +7,6 @@
   "Sdui username or email (identifier)": "Usuario o correo electrónico de SDUI",
   "Select timetable user": "Seleccionar usuario del horario",
   "Unofficial SDUI integration for school timetables and news. Account credentials are stored in protected adapter settings.": "Integración no oficial de SDUI para horarios y noticias escolares. Las credenciales se guardan en la configuración protegida del adaptador.",
-  "Update interval in minutes (min. 15)": "Intervalo de actualización en minutos (mínimo 15)"
+  "Update interval in minutes (min. 15)": "Intervalo de actualización en minutos (mínimo 15)",
+  "Allow PDF attachment downloads on demand (max. 64 MiB)": "Permitir la descarga de archivos PDF adjuntos bajo demanda (máx. 64 MiB)"
 }

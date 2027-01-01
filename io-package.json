@@ -202,6 +202,7 @@
     "intervalMinutes": 30,
     "daysPast": 1,
     "daysFuture": 14,
+    "downloadNewsPdfs": false,
     "subjectColors": "",
     "defaultColor": "#D8E7EF",
     "substitutionColor": "#D58A16",

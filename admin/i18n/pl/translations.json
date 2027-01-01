@@ -7,5 +7,6 @@
   "Sdui username or email (identifier)": "Nazwa użytkownika lub adres e-mail SDUI",
   "Select timetable user": "Wybierz użytkownika planu lekcji",
   "Unofficial SDUI integration for school timetables and news. Account credentials are stored in protected adapter settings.": "Nieoficjalna integracja SDUI z planem lekcji i wiadomościami szkolnymi. Dane logowania są przechowywane w chronionych ustawieniach adaptera.",
-  "Update interval in minutes (min. 15)": "Interwał aktualizacji w minutach (minimum 15)"
+  "Update interval in minutes (min. 15)": "Interwał aktualizacji w minutach (minimum 15)",
+  "Allow PDF attachment downloads on demand (max. 64 MiB)": "Zezwalaj na pobieranie załączników PDF na żądanie (maks. 64 MiB)"
 }

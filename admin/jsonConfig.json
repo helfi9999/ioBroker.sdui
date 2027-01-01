@@ -105,6 +105,16 @@
       "md": 6,
       "lg": 6,
       "xl": 4
+    },
+    "downloadNewsPdfs": {
+      "type": "checkbox",
+      "label": "Allow PDF attachment downloads on demand (max. 64 MiB)",
+      "newLine": true,
+      "sm": 12,
+      "xs": 12,
+      "md": 6,
+      "lg": 6,
+      "xl": 4
     }
   }
 }
